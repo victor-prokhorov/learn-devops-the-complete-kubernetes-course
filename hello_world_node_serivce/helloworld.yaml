@@ -7,6 +7,7 @@ metadata:
 spec:
   containers:
   - name: helloworld
-    image: victorprokhorov/hello-world-node-service:1.0.0
+    image: victorprokhorov/hello-world-node-service:1.0.1
     ports:
-    - containerPort: 3000
+      - name: nodejs-port
+        containerPort: 3000

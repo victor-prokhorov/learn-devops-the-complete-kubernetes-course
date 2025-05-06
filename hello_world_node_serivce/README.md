@@ -83,3 +83,22 @@ Copying config a3ed2fc748 done
 Writing manifest to image destination
 Storing signatures
 ```
+
+```sh
+$ kubectl create -f helloworld.yaml
+pod/helloworld created
+$ kubectl describe pod helloworld
+helloworld-nodeport-service.yaml  helloworld.yaml
+$ kubectl describe pod helloworld
+$ kubectl create -f helloworld-nodeport-service.yaml
+service/helloworld-nodeport-service created
+$ minikube service helloworld-nodeport-service --url
+http://192.168.59.100:31001
+$ curl http://192.168.59.100:31001
+Hello World v1.0.1!
+$ kubectl get svc
+NAME                          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)           AGE
+helloworld-nodeport-service   NodePort    10.102.92.111   <none>        31001:31001/TCP   4m12s
+kubernetes                    ClusterIP   10.96.0.1       <none>        443/TCP           13h
+$ kubectl describe svc helloworld-nodeport-service
+```
