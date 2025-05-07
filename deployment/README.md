@@ -213,3 +213,14 @@ $ kubectl create secret docker-registry victorprokhorov \
     --docker-password= \
     --docker-email= 
 ```
+
+```sh
+$ kubectl create -f secrets.yaml
+secret/db-secrets created
+$ kubectl create -f secrets-volumes.yaml
+deployment.apps/helloworld-deployment created
+$ kubectl exec helloworld-deployment-7c7f749f95-68lxn -it -- /bin/bash
+root@helloworld-deployment-7c7f749f95-68lxn:/app# cat /etc/creds/username
+rootroot@helloworld-deployment-7c7f749f95-68lxn:/app# cat /etc/creds/password
+passwordroot@helloworld-deployment-7c7f749f95-68lxn:/app#
+```
