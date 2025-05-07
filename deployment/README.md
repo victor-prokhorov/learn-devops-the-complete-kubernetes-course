@@ -159,3 +159,37 @@ Pod Template:
   Node-Selectors:	hardware=high-spec
   Tolerations:	<none>
 ```
+
+```sh
+$ kubectl get pods
+NAME                                     READY   STATUS    RESTARTS   AGE
+helloworld-deployment-5c9787457d-2d2w5   1/1     Running   0          20m
+helloworld-deployment-5c9787457d-c7wxt   1/1     Running   0          20m
+helloworld-deployment-5c9787457d-jhfzl   1/1     Running   0          20m
+# get the ip of the pod to simulate pod failure
+$ kubectl describe pod helloworld-deployment-5c9787457d-jhfzl
+IP:               10.244.0.37
+Containers:
+  helloworld-container:
+    Port:           3000/TCP
+$ kubectl get pods --watch
+$ kubectl logs -f helloworld-deployment-5c9787457d-jhfzl
+# make sure that we kill the pod that we observce not a random pod
+$ kubectl port-forward pod/helloworld-deployment-5c9787457d-jhfzl 8000:3000
+Forwarding from 127.0.0.1:8000 -> 3000
+Forwarding from [::1]:8000 -> 3000
+# we could also observe:
+# - message that connection for 8000 were handled
+# - message in follow log trail, confirming we ping the right pod
+$ curl localhost:8000
+Hello World v1.0.2!
+# now time to kill the pod
+$ curl localhost:8000/kill
+curl: (52) Empty reply from server
+# in the pods watch we observe that we are back to 3 pods despite the error
+helloworld-deployment-5c9787457d-2d2w5   1/1     Running   0          24m
+helloworld-deployment-5c9787457d-c7wxt   1/1     Running   0          24m
+helloworld-deployment-5c9787457d-jhfzl   1/1     Running   0          24m
+helloworld-deployment-5c9787457d-jhfzl   0/1     Error     0          34m
+helloworld-deployment-5c9787457d-jhfzl   1/1     Running   1 (2s ago)   34m
+```
