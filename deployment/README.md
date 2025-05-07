@@ -117,4 +117,7 @@ helloworld-deployment-6cd85c4946-rgw77   1/1     Running   0          7m30s
 ```
 
 ```sh
+# new routes were added in v1.0.2
+# manifest was changed to pull new image and now have liveness probe on a new route
+# let's aplly new manifest
 ```

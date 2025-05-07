@@ -14,15 +14,15 @@ spec:
     spec:
       containers:
       - name: helloworld-container
-        image: victorprokhorov/hello-world-node-service:1.0.0
+        image: victorprokhorov/hello-world-node-service:1.0.2
         ports:
         - name: nodejs-port
           containerPort: 3000
+        livenessProbe:
+          httpGet:
+            path: /healthcheck
+            port: nodejs-port
+          initialDelaySeconds: 15
+          timeoutSeconds: 30
       nodeSelector:
         hardware: high-spec
-      livenessProbe:
-        httpGet:
-          path: /healthcheck
-          port: nodejs-port
-        initialDelaySeconds: 15
-        timeoutSeconds: 30
