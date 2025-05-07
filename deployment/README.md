@@ -120,4 +120,42 @@ helloworld-deployment-6cd85c4946-rgw77   1/1     Running   0          7m30s
 # new routes were added in v1.0.2
 # manifest was changed to pull new image and now have liveness probe on a new route
 # let's aplly new manifest
+$ kubectl apply -f helloworld.yaml
+$ kubectl expose deployment helloworld-deployment --name=helloworld-service --port=80 --target-port=3000 --type=LoadBalancer
+service/helloworld-service exposed
+# confirm service created
+$ kubectl get svc
+NAME                 TYPE           CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+helloworld-service   LoadBalancer   10.106.193.101   <pending>     80:31688/TCP   5s
+kubernetes           ClusterIP      10.96.0.1        <none>        443/TCP        24h
+# get the url
+$ minikube service helloworld-service --url
+http://192.168.59.100:31688
+# confirm empirically the rollout was complete
+$ curl http://192.168.59.100:31688/healthcheck
+OK v1.0.2!
+# check deployment history
+$ kubectl rollout history deployment helloworld-deployment
+deployment.apps/helloworld-deployment
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+# confirm by inspecting the manifest we do have a liveness check and using new image
+$ kubectl rollout history deployment helloworld-deployment --revision=2
+deployment.apps/helloworld-deployment with revision #2
+Pod Template:
+  Labels:	app=helloworld-app
+	pod-template-hash=5c9787457d
+  Containers:
+   helloworld-container:
+    Image:	victorprokhorov/hello-world-node-service:1.0.2
+    Port:	3000/TCP
+    Host Port:	0/TCP
+    Liveness:	http-get http://:nodejs-port/healthcheck delay=15s timeout=30s period=10s #success=1 #failure=3
+    Environment:	<none>
+    Mounts:	<none>
+  Volumes:	<none>
+  Node-Selectors:	hardware=high-spec
+  Tolerations:	<none>
 ```
