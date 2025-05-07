@@ -40,7 +40,6 @@ http://192.168.59.100:30236
 ```sh
 # kubectl set image deployment/<deployment-name> <container-name>=<registry-name>/<image-name>:<version>
 $ kubectl set image deployment/helloworld-deployment helloworld-container=victorprokhorov/hello-world-node-service:1.0.1
-$ kubectl set image deployment/helloworld-deployment helloworld-container=victorprokhorov/hello-world-node-service:1.0.1
 deployment.apps/helloworld-deployment image updated
 $ kubectl rollout status deployment/helloworld-deployment
 deployment "helloworld-deployment" successfully rolled out
@@ -83,4 +82,36 @@ Pod Template:
   Volumes:	<none>
   Node-Selectors:	<none>
   Tolerations:	<none>
+```
+
+```sh
+# node selector with labels
+$ kubectl create -f helloworld.yaml
+deployment.apps/helloworld-deployment created
+$ kubectl get deployments
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+helloworld-deployment   0/3     3            0           11s
+$ kubectl get pods
+NAME                                     READY   STATUS    RESTARTS   AGE
+helloworld-deployment-6cd85c4946-hwb2n   0/1     Pending   0          20s
+helloworld-deployment-6cd85c4946-rffsm   0/1     Pending   0          20s
+helloworld-deployment-6cd85c4946-rgw77   0/1     Pending   0          20s
+$ kubectl describe pod helloworld-deployment-6cd85c4946-hwb2n
+Events:
+  Message
+  -------
+  0/1 nodes are available: 1 node(s) didn't match Pod's node affinity/selector. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+# now let's add the label that matches the .yaml
+$ kubectl label nodes minikube hardware=high-spec
+node/minikube labeled
+# we can see it now
+$ kubectl get nodes --show-labels
+NAME       STATUS   ROLES           AGE   VERSION   LABELS
+minikube   Ready    control-plane   22h   v1.32.0   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,hardware=high-spec,kubernetes.io/arch=amd64,kubernetes.io/hostname=minikube,kubernetes.io/os=linux,minikube.k8s.io/commit=dd5d320e41b5451cdf3c01891bc4e13d189586ed-dirty,minikube.k8s.io/name=minikube,minikube.k8s.io/primary=true,minikube.k8s.io/updated_at=2025_05_06T08_52_42_0700,minikube.k8s.io/version=v1.35.0,node-role.kubernetes.io/control-plane=,node.kubernetes.io/exclude-from-external-load-balancers=
+# all our pods are running now
+$ kubectl get pods
+NAME                                     READY   STATUS    RESTARTS   AGE
+helloworld-deployment-6cd85c4946-hwb2n   1/1     Running   0          7m30s
+helloworld-deployment-6cd85c4946-rffsm   1/1     Running   0          7m30s
+helloworld-deployment-6cd85c4946-rgw77   1/1     Running   0          7m30s
 ```
