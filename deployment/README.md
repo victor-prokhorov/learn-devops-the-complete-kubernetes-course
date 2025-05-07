@@ -115,3 +115,6 @@ helloworld-deployment-6cd85c4946-hwb2n   1/1     Running   0          7m30s
 helloworld-deployment-6cd85c4946-rffsm   1/1     Running   0          7m30s
 helloworld-deployment-6cd85c4946-rgw77   1/1     Running   0          7m30s
 ```
+
+```sh
+```

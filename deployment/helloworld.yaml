@@ -20,3 +20,9 @@ spec:
           containerPort: 3000
       nodeSelector:
         hardware: high-spec
+      livenessProbe:
+        httpGet:
+          path: /healthcheck
+          port: nodejs-port
+        initialDelaySeconds: 15
+        timeoutSeconds: 30
