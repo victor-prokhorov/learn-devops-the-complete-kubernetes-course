@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: helloworld-container
-        image: victorprokhorov/hello-world-node-service:1.0.2
+        image: victorprokhorov/hello-world-node-service:v1.0.4
         ports:
         - name: nodejs-port
           containerPort: 3000
@@ -24,5 +24,13 @@ spec:
             port: nodejs-port
           initialDelaySeconds: 15
           timeoutSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /readinesscheck
+            port: nodejs-port
+          initialDelaySeconds: 15
+          timeoutSeconds: 30
+      imagePullSecrets:
+        - name: victorprokhorov
       nodeSelector:
         hardware: high-spec

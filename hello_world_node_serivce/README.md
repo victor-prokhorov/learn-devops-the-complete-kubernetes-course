@@ -38,6 +38,7 @@ kubectl run -i --tty busybox --image=busybox --restart=Never -- sh
 ```
 
 ```sh
+# build image locally and publish to remote repository
 $ docker build . -t hello-world-node-service:1.0.1
 STEP 1/6: FROM node
 STEP 2/6: WORKDIR /app

@@ -172,7 +172,7 @@ IP:               10.244.0.37
 Containers:
   helloworld-container:
     Port:           3000/TCP
-$ kubectl get pods --watch
+$ watch -n 1 kubectl get pods
 $ kubectl logs -f helloworld-deployment-5c9787457d-jhfzl
 # make sure that we kill the pod that we observce not a random pod
 $ kubectl port-forward pod/helloworld-deployment-5c9787457d-jhfzl 8000:3000
@@ -192,4 +192,24 @@ helloworld-deployment-5c9787457d-c7wxt   1/1     Running   0          24m
 helloworld-deployment-5c9787457d-jhfzl   1/1     Running   0          24m
 helloworld-deployment-5c9787457d-jhfzl   0/1     Error     0          34m
 helloworld-deployment-5c9787457d-jhfzl   1/1     Running   1 (2s ago)   34m
+```
+
+```sh
+# apply manifest with readiness check
+NAME                                     READY   STATUS        RESTARTS   AGE
+helloworld-deployment-5c9787457d-6v6w4   1/1     Terminating   0          87s
+helloworld-deployment-5c9787457d-8cnp4   1/1     Running       0          85s
+helloworld-deployment-5c9787457d-x6mmv   1/1     Running       0          86s
+helloworld-deployment-6f9df5bf84-tx6cz   1/1     Running       0          34s
+helloworld-deployment-6f9df5bf84-wn4vz   0/1     Running       0          12s
+```
+
+```sh
+# show live logs from all pods, for the homelab is quit convenient
+$ kubectl logs deployment/helloworld-deployment --all-pods=true --follow=true --timestamps
+$ kubectl create secret docker-registry victorprokhorov \
+    --docker-server=docker.io \
+    --docker-username= \
+    --docker-password= \
+    --docker-email= 
 ```
