@@ -16,6 +16,7 @@ spec:
       - name: k8s-demo
         image: wardviaene/k8s-demo
         command: ["node", "index-db.js"]
+      # TODO: try to mess with self made image
       # - name: helloworld-container
       #   image: victorprokhorov/hello-world-node-service:1.0.0
       #   command: ["node", "index-database.js"]
