@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helloworld-database-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: helloworld-database-app
+  template:
+    metadata:
+      labels:
+        app: helloworld-database-app
+    spec:
+      containers:
+      - name: k8s-demo
+        image: wardviaene/k8s-demo
+        command: ["node", "index-db.js"]
+      # - name: helloworld-container
+      #   image: victorprokhorov/hello-world-node-service:1.0.0
+      #   command: ["node", "index-database.js"]
+        ports:
+        - name: nodejs-port
+          containerPort: 3000
+        env:
+          - name: MYSQL_HOST
+            value: database-service # matches `name` in `database-service.yaml`
+          - name: MYSQL_USER
+            value: root
+          - name: MYSQL_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: helloworld-secrets
+                key: rootPassword
+          - name: MYSQL_DATABASE
+            valueFrom:
+              secretKeyRef:
+                name: helloworld-secrets
+                key: database
+
