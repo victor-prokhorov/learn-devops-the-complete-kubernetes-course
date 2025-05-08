@@ -1,0 +1,3 @@
+```sh
+$ minikube dashboard --url
+```
