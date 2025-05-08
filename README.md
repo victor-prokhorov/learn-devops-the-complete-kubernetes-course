@@ -12,3 +12,7 @@ $ kubectl expose deployment hello-minikube --type=NodePort --port=8080
 $ minikube service hello-minikube
 ```
 - https://quickref.me/yaml.html
+- collect for llms
+```sh
+for f in *; do [ -f "$f" ] && echo "$f" && cat "$f"; done | xclip -selection clipboard
+```
