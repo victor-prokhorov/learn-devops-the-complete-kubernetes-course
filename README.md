@@ -16,3 +16,4 @@ $ minikube service hello-minikube
 ```sh
 for f in *; do [ -f "$f" ] && echo "$f" && cat "$f"; done | xclip -selection clipboard
 ```
+- the course uses now archived https://github.com/kubernetes-retired/heapster
