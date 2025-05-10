@@ -59,3 +59,11 @@ Prometheus Server is Healthy.
 $ kubectl exec -it grafana-7b756b777b-kpt2d -- curl -I http://prometheus-server.default.svc.cluster.local:80/-/healthy
 HTTP/1.1 200 OK
 ```
+
+```sh
+$ helm list -A
+$ helm uninstall prometheus
+$ helm uninstall grafana
+$ kubectl get pods
+No resources found in default namespace.
+```
