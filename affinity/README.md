@@ -72,3 +72,33 @@ node-affinity-7dcd558f65-c8gzs   1/1     Running   0          5m54s   10.244.151
 node-affinity-7dcd558f65-gvmk2   1/1     Running   0          111s    10.244.151.6   minikube-m03   <none>           <none>
 node-affinity-7dcd558f65-qq6b5   1/1     Running   0          44s     10.244.151.7   minikube-m03   <none>           <none>
 ```
+- podAffinity requiredDuringSchedulingIgnoredDuringExecution
+```sh
+# both pods scheduled on the same node (due to pod affinity)
+$ kubectl get pods -o wide
+NAME                              READY   STATUS    RESTARTS   AGE   IP              NODE           NOMINATED NODE   READINESS GATES
+pod-affinity-1-6cb846484c-stjx5   1/1     Running   0          16m   10.244.151.11   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-lb7pd    1/1     Running   0          16m   10.244.151.12   minikube-m03   <none>           <none>
+
+# let's delete the node and observe new pod being scheduled again on a same node
+$ kubectl delete pod/pod-affinity-2-bc55d666b-lb7pd
+pod "pod-affinity-2-bc55d666b-lb7pd" deleted
+
+# correctly scheduled on the same node
+$ kubectl get pods -o wide
+NAME                              READY   STATUS    RESTARTS   AGE   IP              NODE           NOMINATED NODE   READINESS GATES
+pod-affinity-1-6cb846484c-stjx5   1/1     Running   0          17m   10.244.151.11   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-l4pc8    1/1     Running   0          16s   10.244.151.13   minikube-m03   <none>           <none>
+
+# let's verify it's not just random by scaling it up to 5 pods (all on the same node)
+$ kubectl scale --replicas=5 deployment/pod-affinity-2
+deployment.apps/pod-affinity-2 scaled
+$ kubectl get pods -o wide
+NAME                              READY   STATUS              RESTARTS   AGE   IP              NODE           NOMINATED NODE   READINESS GATES
+pod-affinity-1-6cb846484c-stjx5   1/1     Running             0          19m   10.244.151.11   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-cv9bz    1/1     Running             0          6s    10.244.151.16   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-l4pc8    1/1     Running             0          2m    10.244.151.13   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-pjccc    1/1     Running             0          6s    10.244.151.15   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-vj598    1/1     Running             0          6s    10.244.151.14   minikube-m03   <none>           <none>
+pod-affinity-2-bc55d666b-vnb46    0/1     ContainerCreating   0          6s    <none>          minikube-m03   <none>           <none>
+```
