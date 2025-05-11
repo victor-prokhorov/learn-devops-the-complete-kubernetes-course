@@ -102,3 +102,8 @@ pod-affinity-2-bc55d666b-pjccc    1/1     Running             0          6s    1
 pod-affinity-2-bc55d666b-vj598    1/1     Running             0          6s    10.244.151.14   minikube-m03   <none>           <none>
 pod-affinity-2-bc55d666b-vnb46    0/1     ContainerCreating   0          6s    <none>          minikube-m03   <none>           <none>
 ```
+- pod anti-affinity:
+    - pod1 scheduled on n1 (where n1 is a random node, it can be any node)
+    - pod2 must be with pod1 = n1
+    - pod3 must avoid pod1 = n2
+    - pod4 must avoid pod1 and pod3 (n1 and n2), it must go on other node (n3 for example)
