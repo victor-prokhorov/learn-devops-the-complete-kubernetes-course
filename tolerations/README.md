@@ -23,3 +23,7 @@ Events:
   ----     ------            ----   ----               -------
   Warning  FailedScheduling  2m34s  default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: }, 2 node(s) didn't match pod anti-affinity rules. preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.
 ```
+```sh
+$ kubectl taint nodes NODE-NAME type=specialnode:NoSchedule
+$ kubectl taint nodes NODE-NAME testkey=testvalue:NoExecute
+```
