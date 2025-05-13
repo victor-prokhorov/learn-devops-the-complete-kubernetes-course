@@ -106,3 +106,23 @@ Commercial support is available at
 -                    100% |***************************************************************************************************************|   615  0:00:00 ETA
 written to stdout
 ```
+
+```sh
+$ kubectl drain minikube-m03
+# observe no more pods are scheduled on this node, do the fixes
+# make node schedulable again
+$ kubectl uncordon minikube-m03
+$ kubectl describe pod minikube-m03
+Events:
+  Type    Reason                   Age                From        Message
+  ----    ------                   ----               ----        -------
+  Normal  Starting                 17m                kube-proxy
+  Normal  Starting                 17m                kubelet     Starting kubelet.
+  Normal  NodeAllocatableEnforced  17m                kubelet     Updated Node Allocatable limit across pods
+  Normal  NodeHasSufficientMemory  17m (x2 over 17m)  kubelet     Node minikube-m03 status is now: NodeHasSufficientMemory
+  Normal  NodeHasNoDiskPressure    17m (x2 over 17m)  kubelet     Node minikube-m03 status is now: NodeHasNoDiskPressure
+  Normal  NodeHasSufficientPID     17m (x2 over 17m)  kubelet     Node minikube-m03 status is now: NodeHasSufficientPID
+  Normal  NodeReady                17m                kubelet     Node minikube-m03 status is now: NodeReady
+  Normal  NodeNotSchedulable       4m8s               kubelet     Node minikube-m03 status is now: NodeNotSchedulable
+  Normal  NodeSchedulable          13s                kubelet     Node minikube-m03 status is now: NodeSchedulable
+```

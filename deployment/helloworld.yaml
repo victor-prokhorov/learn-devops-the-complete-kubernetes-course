@@ -32,5 +32,5 @@ spec:
           timeoutSeconds: 30
       imagePullSecrets:
         - name: victorprokhorov
-      nodeSelector:
-        hardware: high-spec
+      # nodeSelector:
+      #   hardware: high-spec
