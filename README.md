@@ -126,3 +126,13 @@ Events:
   Normal  NodeNotSchedulable       4m8s               kubelet     Node minikube-m03 status is now: NodeNotSchedulable
   Normal  NodeSchedulable          13s                kubelet     Node minikube-m03 status is now: NodeSchedulable
 ```
+- we can set multiple control plane nodes `--control-plane-count` for high availability
+```sh
+kops create cluster \
+  --name=ha.k8s.local \
+  --state=s3://kops-state \
+  --zones=us-east-1a,us-east-1b,us-east-1c \
+  --master-count=3 \
+  --node-count=2 \
+  --yes
+```
