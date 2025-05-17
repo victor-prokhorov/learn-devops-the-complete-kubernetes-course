@@ -1,8 +1,15 @@
 apiVersion: skaffold/v1
 kind: Config
 build:
+  # local:
+  #   push: false
   artifacts:
-  - image: wardviaene/skaffold-demo
+  - image: victorprokhorov/skaffold-demo
+    # custom:
+    #   buildCommand: podman build -t skaffold-demo .
+    #   dependencies:
+    #     paths:
+    #     - Dockerfile
 deploy:
   kubectl:
     manifests:
