@@ -103,4 +103,47 @@ NOTES:
   echo http://$SERVICE_IP:80
 $ curl 192.168.59.10
 Hello World (v0.0.2)! You are visitor number 1622$
- ```
+```
+```sh
+$ kubectl create -f serviceaccount.yaml
+$ helm repo add bitnami https://charts.bitnami.com/bitnami
+$ helm install jenkins --set rbac.create=true,master.runAsUser=1000,master.fsGroup=1000,agent.enabled=true bitnami/jenkins
+$ kubectl create -f jenkins-role-binding.yaml
+$ kubectl patch svc jenkins --type merge -p '{"spec":{"ports": [{"port": 50000,"name":"agent-listener", "protocol": "TCP", "targetPort": "agent-listener"}, {"port": 80, "name": "http", "targetPort": "http"}]}}'
+$ echo $(kubectl get secret --namespace default jenkins -o jsonpath="{.data.jenkins-password}" | base64 -d)
+n4TN97TKNU
+# kubectl logs showed it had no permissions because master was deprecated it's controller now
+```
+```sh
+$ helm uninstall jenkins
+$ helm install jenkins bitnami/jenkins \
+  --set controller.runAsUser=1000 \
+  --set controller.fsGroup=1000 \
+  --set persistence.enabled=false \
+  --set rbac.create=true
+$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+jenkins-6bb94d87d8-kx46l   0/1     Running   0          5s
+# no longer crashing
+$ kubectl logs jenkins-6bb94d87d8-kx46l
+jenkins 10:46:14.63 INFO  ==>
+jenkins 10:46:14.63 INFO  ==> Welcome to the Bitnami jenkins container
+jenkins 10:46:14.64 INFO  ==> Subscribe to project updates by watching https://github.com/bitnami/containers
+jenkins 10:46:14.64 INFO  ==> Did you know there are enterprise versions of the Bitnami catalog? For enhanced secure software supply chain features, unlimited pulls from Docker, LTS support, or application customization, see Bitnami Premium or Tanzu Application Catalog. See https://www.arrow.com/globalecs/na/vendors/bitnami/ for more information.
+jenkins 10:46:14.64 INFO  ==>
+jenkins 10:46:14.64 INFO  ==> Configuring libnss_wrapper
+jenkins 10:46:14.65 INFO  ==> ** Starting Jenkins setup **
+realpath: /usr/share/jenkins/ref: No such file or directory
+jenkins 10:46:14.66 INFO  ==> Installing Jenkins plugins
+realpath: /usr/share/jenkins/ref/plugins: No such file or directory
+jenkins 10:46:14.67 INFO  ==> Creating init script
+jenkins 10:46:14.71 INFO  ==> Starting Jenkins in background
+# let's grab the external ip
+$ kubectl get svc
+NAME         TYPE           CLUSTER-IP      EXTERNAL-IP     PORT(S)                      AGE
+jenkins      LoadBalancer   10.106.13.228   192.168.59.10   80:32098/TCP,443:30833/TCP   4m6s
+kubernetes   ClusterIP      10.96.0.1       <none>          443/TCP                      11d
+# get admin password again
+$ echo $(kubectl get secret --namespace default jenkins -o jsonpath="{.data.jenkins-password}" | base64 -d)
+GJ1Cc2UJlA
+```
